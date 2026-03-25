@@ -1,0 +1,169 @@
+/* PilatesFlow - Main App Styles */
+
+/* Hero section background */
+.hero-bg {
+    background-image: linear-gradient(
+        to bottom,
+        rgba(249, 248, 246, 0.85),
+        rgba(249, 248, 246, 0.95)
+    ), url('https://images.pexels.com/photos/25599829/pexels-photo-25599829.jpeg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Slot cards */
+.slot-card {
+    @apply bg-white rounded-2xl border border-border p-4 transition-all duration-300;
+}
+
+.slot-card:hover {
+    @apply shadow-md border-primary/30;
+}
+
+.slot-card.available {
+    @apply cursor-pointer;
+}
+
+.slot-card.full {
+    @apply opacity-60 cursor-not-allowed;
+}
+
+/* Lesson type badges */
+.lesson-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium;
+}
+
+.lesson-badge.pilates_macchinari {
+    @apply bg-emerald-100 text-emerald-700;
+}
+
+.lesson-badge.pilates_tappetino {
+    @apply bg-teal-100 text-teal-700;
+}
+
+.lesson-badge.fitness {
+    @apply bg-orange-100 text-orange-700;
+}
+
+.lesson-badge.yoga {
+    @apply bg-purple-100 text-purple-700;
+}
+
+/* Calendar day styles */
+.calendar-day {
+    @apply w-10 h-10 flex items-center justify-center rounded-full text-sm transition-colors duration-200;
+}
+
+.calendar-day:hover:not(.disabled) {
+    @apply bg-secondary;
+}
+
+.calendar-day.selected {
+    @apply bg-primary text-primary-foreground;
+}
+
+.calendar-day.today {
+    @apply border-2 border-primary;
+}
+
+.calendar-day.disabled {
+    @apply text-muted-foreground/50 cursor-not-allowed;
+}
+
+/* Week navigation */
+.week-nav-btn {
+    @apply p-2 rounded-full hover:bg-secondary transition-colors duration-200;
+}
+
+/* PIN input styles */
+.pin-input {
+    @apply w-12 h-14 text-center text-2xl font-bold border-2 rounded-xl transition-all duration-200;
+    @apply focus:border-primary focus:ring-4 focus:ring-primary/20;
+}
+
+/* Admin sidebar */
+.admin-sidebar {
+    @apply fixed left-0 top-0 h-full w-64 bg-white border-r border-border p-6;
+    @apply transform transition-transform duration-300 ease-in-out;
+    @apply lg:translate-x-0;
+}
+
+.admin-sidebar.closed {
+    @apply -translate-x-full;
+}
+
+/* Stats cards */
+.stat-card {
+    @apply bg-white rounded-2xl p-6 border border-border;
+}
+
+.stat-card .stat-value {
+    @apply text-3xl font-heading font-normal text-foreground;
+}
+
+.stat-card .stat-label {
+    @apply text-sm text-muted-foreground uppercase tracking-wider mt-1;
+}
+
+/* Table styles */
+.data-table {
+    @apply w-full;
+}
+
+.data-table th {
+    @apply text-left text-sm font-medium text-muted-foreground uppercase tracking-wider py-3 px-4;
+}
+
+.data-table td {
+    @apply py-4 px-4 border-t border-border;
+}
+
+.data-table tr:hover td {
+    @apply bg-secondary/30;
+}
+
+/* Mobile bottom nav */
+.mobile-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-white border-t border-border;
+    @apply flex justify-around items-center py-2 px-4;
+    @apply lg:hidden;
+}
+
+.mobile-nav-item {
+    @apply flex flex-col items-center gap-1 p-2 rounded-lg transition-colors duration-200;
+}
+
+.mobile-nav-item.active {
+    @apply text-primary bg-primary/10;
+}
+
+/* Toast customization */
+.toast-success {
+    @apply bg-emerald-50 border-emerald-200 text-emerald-800;
+}
+
+.toast-error {
+    @apply bg-red-50 border-red-200 text-red-800;
+}
+
+/* Loading spinner */
+.spinner {
+    @apply w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin;
+}
+
+/* Empty state */
+.empty-state {
+    @apply flex flex-col items-center justify-center py-12 text-center;
+}
+
+.empty-state-icon {
+    @apply w-16 h-16 text-muted-foreground/30 mb-4;
+}
+
+.empty-state-title {
+    @apply text-lg font-medium text-foreground mb-2;
+}
+
+.empty-state-description {
+    @apply text-muted-foreground;
+}
